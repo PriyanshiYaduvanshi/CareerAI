@@ -1,0 +1,306 @@
+/* src/components/common/Chatbot.css
+   Floating chatbot widget — reuses design tokens from styles/global.css
+   (colors, radii, shadows, spacing rhythm) so it matches the rest of the
+   dashboard without introducing a parallel design system. No dark-theme
+   overrides are added here because the app doesn't have a dark theme yet
+   (see global.css) — every color below already comes from a CSS variable,
+   so a future dark theme defined at :root will apply automatically.
+*/
+
+.chatbot-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 900; /* above page content/sidebar (100) and topbar dropdowns (200), below .modal-overlay (1000) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* ── Closed state: floating action button ─────────────────────────────── */
+.chatbot-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+}
+.chatbot-fab:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+/* ── Minimized state: compact bar ──────────────────────────────────────── */
+.chatbot-minimized {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 220px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 12px;
+  text-align: left;
+  transition: var(--transition);
+}
+.chatbot-minimized:hover { box-shadow: var(--shadow-md), var(--shadow-lg); }
+.chatbot-minimized-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chatbot-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: transparent;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.chatbot-icon-btn:hover { background: var(--border-light); color: var(--text-primary); }
+
+/* ── Open state: full chat panel ───────────────────────────────────────── */
+.chatbot-panel {
+  width: 360px;
+  height: 500px;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  animation: page-fade-in 0.2s ease;
+  transition: width 0.2s ease, height 0.2s ease, max-height 0.2s ease;
+}
+
+/* Full-screen state, toggled via the header's maximize/restore button */
+.chatbot-panel-maximized {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: auto;
+  height: auto;
+  max-height: none;
+}
+
+.chatbot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+.chatbot-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.chatbot-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+.chatbot-header-actions { display: flex; align-items: center; gap: 4px; }
+
+.chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chatbot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px 12px;
+}
+.chatbot-empty p { font-size: 13px; }
+
+.chatbot-message { display: flex; }
+.chatbot-message-user { justify-content: flex-end; }
+.chatbot-message-assistant { justify-content: flex-start; }
+.chatbot-bubble {
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.chatbot-message-user .chatbot-bubble { background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chatbot-message-assistant .chatbot-bubble { background: var(--border-light); color: var(--text-primary); border-bottom-left-radius: 4px; }
+
+/* Quick-reply options (e.g. "Use Existing Resume" / "Upload New Resume")
+   shown under the latest assistant bubble — styled as distinct pill
+   buttons so they read as tappable actions, not more chat text. */
+.chatbot-quick-replies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.chatbot-quick-reply-btn {
+  display: inline-block;
+  width: auto;
+  white-space: nowrap;
+  text-align: left;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.chatbot-quick-reply-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.chatbot-error {
+  margin: 0 16px 8px;
+  padding: 8px 10px;
+  background: var(--badge-red-bg);
+  color: var(--alert-error-fg);
+  border: 1px solid var(--alert-error-border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.chatbot-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+.chatbot-input-row input { padding: 9px 12px; font-size: 13.5px; }
+.chatbot-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.chatbot-send-btn:hover:not(:disabled) { background: var(--primary-dark); }
+.chatbot-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.chatbot-send-btn .spinner { border-color: rgba(255,255,255,0.35); border-top-color: #fff; }
+
+/* ── Orchestrator workflow step bubbles ────────────────────────────────
+   One bubble per career-report workflow step (ChatbotWorkflowStep.js),
+   rendered in the same message list as ordinary chat bubbles above —
+   reuses the same card-ish surface treatment (.chatbot-bubble's
+   background) rather than introducing a second visual language. */
+.chatbot-step {
+  max-width: 92%;
+  padding: 10px 13px;
+  border-radius: var(--radius);
+  border-bottom-left-radius: 4px;
+  background: var(--border-light);
+  font-size: 13px;
+}
+.chatbot-step-header { display: flex; align-items: center; gap: 7px; }
+.chatbot-step-label { font-weight: 600; color: var(--text-primary); }
+.chatbot-step-running .chatbot-step-label { color: var(--text-secondary, var(--text-primary)); }
+.chatbot-step-spinner { border-color: var(--border); border-top-color: var(--primary); width: 13px; height: 13px; }
+.chatbot-step-icon-done { color: var(--success); }
+.chatbot-step-icon-skipped { color: var(--text-muted); }
+.chatbot-step-icon-failed { color: var(--danger); }
+
+.chatbot-step-body { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.chatbot-step-text { color: var(--text-primary); line-height: 1.45; }
+.chatbot-step-muted { color: var(--text-muted); font-style: italic; }
+.chatbot-step-subheading { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); margin-top: 2px; }
+.chatbot-step-list { margin: 0; padding-left: 18px; color: var(--text-primary); display: flex; flex-direction: column; gap: 3px; }
+
+.chatbot-chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.chatbot-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.chatbot-chip-green { background: var(--badge-green-bg); color: var(--success); }
+.chatbot-chip-red { background: var(--badge-red-bg); color: var(--danger); }
+
+.chatbot-score { display: flex; flex-direction: column; gap: 4px; }
+.chatbot-score-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-primary); font-weight: 600; }
+.chatbot-score-value { color: var(--primary); }
+.chatbot-score-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.chatbot-score-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.4s ease; }
+
+.chatbot-job-list { display: flex; flex-direction: column; gap: 6px; }
+.chatbot-job-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+.chatbot-job-card-main { display: flex; flex-direction: column; min-width: 0; }
+.chatbot-job-title { font-weight: 600; color: var(--text-primary); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chatbot-job-company { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chatbot-job-score { flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--success); background: var(--badge-green-bg); padding: 2px 8px; border-radius: 999px; }
+
+.chatbot-report-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.chatbot-report-stat {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────
+   Matches the breakpoints already used elsewhere in global.css (900px /
+   768px) so the widget adapts at the same points the rest of the layout
+   does, rather than introducing new ones. */
+@media (max-width: 900px) {
+  .chatbot-panel { width: 320px; height: 460px; }
+}
+
+@media (max-width: 640px) {
+  .chatbot-root { bottom: 16px; right: 16px; left: 16px; align-items: flex-end; }
+  .chatbot-fab { margin-left: auto; }
+  .chatbot-minimized { width: 100%; }
+  .chatbot-panel { width: 100%; height: min(72vh, 520px); max-height: calc(100vh - 90px); }
+}
