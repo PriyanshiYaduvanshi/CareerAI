@@ -1,0 +1,365 @@
+/* src/styles/global.css
+   ---------------------------------------------------------------
+   Global design system - powered by Tailwind CSS v4.
+   Source of truth for the app: the User Dashboard + Landing Page.
+   --------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+:root {
+  --primary:      #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light:#EFF6FF;
+  --secondary:    #7C3AED;
+  --success:      #059669;
+  --warning:      #D97706;
+  --danger:       #DC2626;
+  --danger-dark:  #B91C1C;
+  --text-primary: #111827;
+  --text-secondary:#6B7280;
+  --text-muted:   #9CA3AF;
+  --bg:           #F9FAFB;
+  --bg-white:     #FFFFFF;
+  --border:       #E5E7EB;
+  --border-light: #F3F4F6;
+
+  --brand-dark:   #14171F;
+  --accent-teal:  #4ECDC4;
+  --accent-indigo:#3B4A8F;
+  --trust-green:  #10B981;
+
+  /* Dark CTA gradient — shared by the Landing page closing CTA band.
+     Kept as named stops (rather than inline hex) so any future dark
+     banner can reuse the same gradient. */
+  --cta-gradient-mid: #232849;
+  --cta-gradient-end: #2D3A6B;
+
+  /* Soft indigo tint used on hover states over dark/brand surfaces —
+     shared by the Landing CTA button and the dashboard welcome-banner CTA. */
+  --tint-indigo-light: #EEF1FF;
+
+  /* Viking Blue / Deep Teal — used for the Role Selection, Sign-In
+     Select, and Auth page CTA buttons only (page-scoped, not the
+     app-wide .btn-primary token). */
+  --viking-blue: #1B6E8C;
+  --deep-teal:   #0B3D3A;
+  --viking-blue-hover-start: #175E78;
+  --viking-blue-hover-end:   #072826;
+  --viking-blue-shadow: rgba(11,61,58,0.35);
+
+  --badge-green-bg: #ECFDF5;
+  --badge-yellow-bg:#FFFBEB;
+  --badge-red-bg:   #FEF2F2;
+  --badge-purple-bg:#F5F3FF;
+  --badge-teal-bg:  #ECFEFF;
+  --badge-teal-fg:  #0E7490;
+  --alert-error-fg: #991B1B;
+  --alert-error-border: #FECACA;
+  --alert-success-fg: #065F46;
+  --alert-success-border: #A7F3D0;
+  --alert-info-border: #BFDBFE;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow:    0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --sidebar-w: 260px;
+  --topbar-h:  64px;
+  --transition: all 0.2s ease;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-dark: var(--danger-dark);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-trust-green: var(--trust-green);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-surface: var(--bg-white);
+  --color-app: var(--bg);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-DEFAULT: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --radius-sm: var(--radius-sm);
+  --radius-DEFAULT: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; line-height: 1.3; }
+
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    width: 100%;
+    transition: var(--transition);
+    background: var(--bg-white);
+    color: var(--text-primary);
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-lg border border-border-light shadow-sm p-6;
+  }
+  .card-hover { transition: var(--transition); }
+  .card-hover:hover { @apply shadow-md; transform: translateY(-1px); }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+  .badge-blue   { background: var(--primary-light); color: var(--primary); }
+  .badge-green  { background: var(--badge-green-bg); color: var(--success); }
+  .badge-yellow { background: var(--badge-yellow-bg); color: var(--warning); }
+  .badge-red    { background: var(--badge-red-bg); color: var(--danger); }
+  .badge-gray   { background: var(--border-light); color: var(--text-secondary); }
+  .badge-purple { background: var(--badge-purple-bg); color: var(--secondary); }
+  .badge-teal   { background: var(--badge-teal-bg); color: var(--badge-teal-fg); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600;
+    transition: var(--transition); white-space: nowrap;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+  .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); }
+  .btn-ghost:hover { background: var(--border-light); color: var(--text-primary); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: var(--danger-dark); }
+  .btn-dark { background: var(--brand-dark); color: #fff; }
+  .btn-dark:hover { background: #05060a; }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .btn-lg { padding: 14px 28px; font-size: 16px; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Viking Blue CTA — single source of truth for the gradient button
+     shared by the Role Selection, Sign-In Select, and Auth pages, so
+     "Create account" / "Login" / "Sign in" all match exactly. */
+  .btn-viking { background: linear-gradient(135deg, var(--viking-blue)); color: #fff; }
+  .btn-viking:hover { background: linear-gradient(135deg, var(--viking-blue-hover-start), var(--viking-blue-hover-end)); box-shadow: 0 4px 12px var(--viking-blue-shadow); }
+
+  /* Brand logo chip — the small white rounded container the careerAI
+     logo sits in on the Role Selection and Auth pages. */
+  .brand-chip { display: inline-flex; align-items: center; background: var(--bg-white); border-radius: var(--radius-sm); padding: 8px 12px; }
+
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    @apply animate-spin;
+  }
+  .spinner-blue { border-color: var(--border); border-top-color: var(--primary); }
+  .spinner-sm { width: 16px; height: 16px; border-width: 2px; }
+
+  .page-layout { display: flex; min-height: 100vh; }
+  .main-content { flex: 1; margin-left: var(--sidebar-w); padding-top: var(--topbar-h); min-height: 100vh; }
+  .page-inner { padding: 28px 32px; max-width: 1200px; }
+
+  .page-title { font-size: 24px; font-weight: 800; color: var(--text-primary); }
+  .page-subtitle { color: var(--text-secondary); margin-top: 4px; }
+  .page-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .stat-card { display: flex; align-items: center; gap: 16px; }
+  .stat-icon { width: 48px; height: 48px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .stat-info .value { font-size: 26px; font-weight: 800; font-family: var(--font-heading); }
+  .stat-info .label { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Dashboard page shell — shared by the User Dashboard and Business Dashboard
+     so both follow the same top-to-bottom spacing rhythm. */
+  .dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    animation: page-fade-in 0.4s ease;
+  }
+
+  /* Welcome banner — shared hero block used at the top of both dashboards. */
+  .welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #1E2A5A 0%, #33327A 55%, #4A2E82 100%);
+    border-radius: var(--radius-xl);
+    padding: 30px 34px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow-lg);
+  }
+  .welcome-banner-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      radial-gradient(circle at 12% 30%, rgba(255,255,255,0.5) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 30% 70%, rgba(255,255,255,0.4) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 55% 20%, rgba(255,255,255,0.5) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,0.4) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 85% 35%, rgba(255,255,255,0.5) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 95% 80%, rgba(255,255,255,0.35) 1.5px, transparent 1.5px),
+      linear-gradient(120deg, transparent 49.6%, rgba(255,255,255,0.18) 50%, transparent 50.4%),
+      linear-gradient(35deg, transparent 49.6%, rgba(255,255,255,0.14) 50%, transparent 50.4%);
+    background-size: 90px 90px, 110px 110px, 130px 130px, 100px 100px, 120px 120px, 140px 140px, 220px 220px, 260px 260px;
+    pointer-events: none;
+  }
+  .welcome-banner-content { position: relative; z-index: 1; }
+  .welcome-banner-content h2 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .welcome-banner-content p { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+  .welcome-banner-cta {
+    position: relative; z-index: 1;
+    background: #fff; color: #1E2A5A;
+    flex-shrink: 0;
+  }
+  .welcome-banner-cta:hover { background: var(--tint-indigo-light); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+
+  /* Shared card heading/row typography used across both dashboards. */
+  .card-heading { font-size: 15.5px; font-weight: 700; margin-bottom: 18px; }
+  .card-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 12px; }
+  .card-head-row .card-heading { margin-bottom: 0; }
+
+  @media (max-width: 900px) {
+    .welcome-banner { flex-direction: column; align-items: flex-start; }
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; font-size: 13px; }
+  .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .form-error { font-size: 12px; color: var(--danger); margin-top: 4px; }
+
+  .alert { padding: 14px 16px; border-radius: var(--radius); margin-bottom: 16px; font-size: 14px; }
+  .alert-error   { background: var(--badge-red-bg); color: var(--alert-error-fg); border: 1px solid var(--alert-error-border); }
+  .alert-success { background: var(--badge-green-bg); color: var(--alert-success-fg); border: 1px solid var(--alert-success-border); }
+  .alert-info    { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--alert-info-border); }
+
+  .progress-bar { height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; background: var(--primary); transition: width 0.5s ease; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+  .empty-state .icon { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--text-muted); }
+  .empty-state h3 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; }
+  .empty-state-compact { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
+
+  .score-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; z-index: 1000;
+  }
+  .modal-content {
+    width: 100%; background: var(--bg-white); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+  }
+
+  .table-wrap { overflow-x: auto; }
+  .table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .table th { text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  .table td { padding: 14px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+  .table tr:last-child td { border-bottom: none; }
+  .table-title { font-weight: 600; color: var(--text-primary); }
+  .table-sub { font-size: 12px; color: var(--text-muted); }
+
+  .dropdown-panel {
+    @apply bg-surface rounded-lg border border-border-light shadow-lg;
+    animation: menu-in 0.15s ease;
+  }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+  .tab { padding: 10px 16px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: var(--transition); }
+  .tab:hover { color: var(--text-primary); }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Shared greeting-wave animation — used by Dashboard.js and
+     BusinessDashboard.js so both "Good day, ... 👋" headers animate
+     identically instead of only the candidate side having it. */
+  .wave { display: inline-block; transform-origin: 70% 70%; animation: wave-hand 1.8s ease-in-out infinite; }
+}
+
+/* --------------------------------------------------------------- */
+/* Shared animation keyframes — defined as plain CSS (not only via   */
+/* tailwind.config.js) so every file's raw `animation: name ...`     */
+/* declarations work reliably regardless of Tailwind's utility-class */
+/* content scanning. This is the single definition each page used to */
+/* duplicate locally (pageFadeIn, waveHand, menuIn, fadeDown,        */
+/* slideIn, shimmer) — now centralized here.                         */
+/* --------------------------------------------------------------- */
+@keyframes page-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wave-hand { 0%,60%,100% { transform: rotate(0deg); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(14deg); } 40% { transform: rotate(-4deg); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes float-card { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes sidebar-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .main-content { margin-left: 0; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .page-inner { padding: 16px; }
+}
