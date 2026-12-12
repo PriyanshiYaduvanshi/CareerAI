@@ -1,0 +1,457 @@
+// data/courseCatalog.js
+//
+// Curated course catalog for the Learning Roadmap feature.
+//
+// WHY THIS FILE EXISTS
+// ---------------------
+// The previous roadmap generator asked an LLM to invent course titles,
+// platforms, URLs and prices from scratch. This produced plausible-looking
+// but fabricated data — course names that don't exist, dead links, and
+// random "cost" values that had no relationship to real pricing.
+//
+// This module is the single source of truth for "real" course data drawn
+// from the three platforms the product wants to recommend from:
+//   - Coursera        (audit-free learning, paid certificates/subscriptions)
+//   - IBM SkillsBuild  (always free, IBM-backed digital credentials)
+//   - Udemy           (one-time purchase, frequently discounted)
+//
+// Adding a new course/platform later is just adding an object to
+// COURSE_CATALOG below — nothing else needs to change, which keeps the
+// recommendation engine (courseRecommendation.js) and roadmap engine
+// (roadmapEngine.js) fully data-driven and easy to extend.
+//
+// Pricing is modeled realistically per platform:
+//   - Coursera: courses are free to audit; "paid" reflects the Certificate
+//     price (one-time) or Coursera Plus subscription equivalent.
+//   - IBM SkillsBuild: always free (isFree: true, priceINR: 0).
+//   - Udemy: one-time purchase price in INR (Udemy's typical discounted
+//     price band, not the inflated list price).
+
+const PLATFORMS = {
+  COURSERA: 'Coursera',
+  IBM_SKILLSBUILD: 'IBM SkillsBuild',
+  UDEMY: 'Udemy',
+};
+
+// levels: 'beginner' | 'intermediate' | 'advanced'
+const COURSE_CATALOG = [
+  // ── Web Development / JavaScript ────────────────────────────────────────
+  {
+    id: 'crs-meta-frontend',
+    title: 'Meta Front-End Developer Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Meta',
+    skills: ['html', 'css', 'javascript', 'react', 'frontend development', 'ui development'],
+    level: 'beginner',
+    durationHours: 160,
+    weeklyHours: 10,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/meta-front-end-developer',
+  },
+  {
+    id: 'udm-react-complete',
+    title: 'React - The Complete Guide (incl. Hooks, React Router, Redux)',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Academind (Maximilian Schwarzmüller)',
+    skills: ['react', 'javascript', 'redux', 'frontend development'],
+    level: 'intermediate',
+    durationHours: 48,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 649, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/react-the-complete-guide-incl-redux/',
+  },
+  {
+    id: 'ibm-js-basics',
+    title: 'Introduction to Web Development with HTML, CSS, JavaScript',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['html', 'css', 'javascript', 'frontend development'],
+    level: 'beginner',
+    durationHours: 20,
+    weeklyHours: 5,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-js-modern',
+    title: 'The Complete JavaScript Course 2025: From Zero to Expert',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Jonas Schmedtmann',
+    skills: ['javascript', 'frontend development', 'programming fundamentals'],
+    level: 'beginner',
+    durationHours: 69,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 549, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/the-complete-javascript-course/',
+  },
+
+  // ── Backend / Node ───────────────────────────────────────────────────────
+  {
+    id: 'crs-ibm-backend-node',
+    title: 'IBM Back-End Development Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'IBM',
+    skills: ['node.js', 'express', 'backend development', 'rest api', 'javascript'],
+    level: 'intermediate',
+    durationHours: 130,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/ibm-backend-development',
+  },
+  {
+    id: 'udm-nodejs-complete',
+    title: 'The Complete Node.js Developer Course (3rd Edition)',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Andrew Mead',
+    skills: ['node.js', 'express', 'backend development', 'mongodb', 'rest api'],
+    level: 'intermediate',
+    durationHours: 35,
+    weeklyHours: 7,
+    pricing: { isFree: false, priceINR: 549, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/the-complete-nodejs-developer-course-2/',
+  },
+
+  // ── Python / Programming fundamentals ───────────────────────────────────
+  {
+    id: 'crs-python-everybody',
+    title: 'Python for Everybody Specialization',
+    platform: PLATFORMS.COURSERA,
+    provider: 'University of Michigan',
+    skills: ['python', 'programming fundamentals'],
+    level: 'beginner',
+    durationHours: 90,
+    weeklyHours: 6,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/specializations/python',
+  },
+  {
+    id: 'ibm-python-basics',
+    title: 'Python Basics for Data Science',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['python', 'data science', 'programming fundamentals'],
+    level: 'beginner',
+    durationHours: 16,
+    weeklyHours: 4,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-python-bootcamp',
+    title: '100 Days of Code: The Complete Python Pro Bootcamp',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Angela Yu',
+    skills: ['python', 'programming fundamentals', 'automation'],
+    level: 'beginner',
+    durationHours: 60,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 549, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/100-days-of-code/',
+  },
+
+  // ── Data Science / Machine Learning ─────────────────────────────────────
+  {
+    id: 'crs-ibm-data-science',
+    title: 'IBM Data Science Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'IBM',
+    skills: ['data science', 'python', 'sql', 'machine learning', 'data analysis'],
+    level: 'beginner',
+    durationHours: 180,
+    weeklyHours: 10,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/ibm-data-science',
+  },
+  {
+    id: 'crs-ml-andrew-ng',
+    title: 'Machine Learning Specialization',
+    platform: PLATFORMS.COURSERA,
+    provider: 'DeepLearning.AI & Stanford University',
+    skills: ['machine learning', 'python', 'deep learning', 'ai fundamentals'],
+    level: 'intermediate',
+    durationHours: 100,
+    weeklyHours: 9,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/specializations/machine-learning-introduction',
+  },
+  {
+    id: 'ibm-ai-fundamentals',
+    title: 'Artificial Intelligence Fundamentals',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['ai fundamentals', 'machine learning', 'data science'],
+    level: 'beginner',
+    durationHours: 12,
+    weeklyHours: 4,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-ml-az',
+    title: 'Machine Learning A-Z: AI, Python & R',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Kirill Eremenko',
+    skills: ['machine learning', 'python', 'data science'],
+    level: 'intermediate',
+    durationHours: 44,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 649, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/machinelearning/',
+  },
+
+  // ── SQL / Databases ──────────────────────────────────────────────────────
+  {
+    id: 'ibm-sql-data-science',
+    title: 'Databases and SQL for Data Science with Python',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['sql', 'databases', 'data science'],
+    level: 'beginner',
+    durationHours: 18,
+    weeklyHours: 4,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-sql-bootcamp',
+    title: 'The Complete SQL Bootcamp',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Jose Portilla',
+    skills: ['sql', 'databases'],
+    level: 'beginner',
+    durationHours: 9,
+    weeklyHours: 4,
+    pricing: { isFree: false, priceINR: 449, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/the-complete-sql-bootcamp/',
+  },
+
+  // ── Cloud / AWS / DevOps ─────────────────────────────────────────────────
+  {
+    id: 'crs-aws-foundations',
+    title: 'AWS Cloud Technical Essentials',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Amazon Web Services',
+    skills: ['aws', 'cloud computing', 'devops'],
+    level: 'beginner',
+    durationHours: 20,
+    weeklyHours: 5,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/learn/aws-cloud-technical-essentials',
+  },
+  {
+    id: 'ibm-cloud-fundamentals',
+    title: 'Cloud Computing Fundamentals',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['cloud computing', 'devops', 'aws'],
+    level: 'beginner',
+    durationHours: 14,
+    weeklyHours: 4,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-aws-saa',
+    title: 'Ultimate AWS Certified Solutions Architect Associate',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Stephane Maarek',
+    skills: ['aws', 'cloud computing', 'devops'],
+    level: 'intermediate',
+    durationHours: 32,
+    weeklyHours: 7,
+    pricing: { isFree: false, priceINR: 749, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/',
+  },
+  {
+    id: 'udm-docker-k8s',
+    title: 'Docker and Kubernetes: The Complete Guide',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Stephen Grider',
+    skills: ['docker', 'kubernetes', 'devops', 'ci/cd'],
+    level: 'intermediate',
+    durationHours: 22,
+    weeklyHours: 6,
+    pricing: { isFree: false, priceINR: 649, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/docker-and-kubernetes-the-complete-guide/',
+  },
+
+  // ── Java ─────────────────────────────────────────────────────────────────
+  {
+    id: 'crs-java-programming',
+    title: 'Java Programming and Software Engineering Fundamentals',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Duke University',
+    skills: ['java', 'programming fundamentals', 'backend development'],
+    level: 'beginner',
+    durationHours: 100,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/specializations/java-programming',
+  },
+  {
+    id: 'udm-java-masterclass',
+    title: 'Java Programming Masterclass',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Tim Buchalka',
+    skills: ['java', 'programming fundamentals', 'backend development'],
+    level: 'beginner',
+    durationHours: 80,
+    weeklyHours: 9,
+    pricing: { isFree: false, priceINR: 649, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/java-the-complete-java-developer-course/',
+  },
+
+  // ── Cybersecurity ────────────────────────────────────────────────────────
+  {
+    id: 'ibm-cybersecurity-fundamentals',
+    title: 'Cybersecurity Fundamentals',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['cybersecurity', 'network security'],
+    level: 'beginner',
+    durationHours: 15,
+    weeklyHours: 4,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'crs-ibm-cybersecurity-analyst',
+    title: 'IBM Cybersecurity Analyst Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'IBM',
+    skills: ['cybersecurity', 'network security', 'incident response'],
+    level: 'intermediate',
+    durationHours: 140,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/ibm-cybersecurity-analyst',
+  },
+  {
+    id: 'udm-ethical-hacking',
+    title: 'Complete Ethical Hacking Bootcamp',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Zaid Sabih',
+    skills: ['cybersecurity', 'network security', 'ethical hacking'],
+    level: 'intermediate',
+    durationHours: 27,
+    weeklyHours: 6,
+    pricing: { isFree: false, priceINR: 649, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/learn-ethical-hacking-from-scratch/',
+  },
+
+  // ── Product / UX / Soft skills / PM ─────────────────────────────────────
+  {
+    id: 'crs-google-ux',
+    title: 'Google UX Design Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Google',
+    skills: ['ui/ux design', 'design thinking', 'figma', 'product design'],
+    level: 'beginner',
+    durationHours: 170,
+    weeklyHours: 10,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/google-ux-design',
+  },
+  {
+    id: 'crs-google-pm',
+    title: 'Google Project Management Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Google',
+    skills: ['project management', 'agile', 'scrum', 'product management'],
+    level: 'beginner',
+    durationHours: 130,
+    weeklyHours: 8,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/google-project-management',
+  },
+  {
+    id: 'ibm-agile-explorer',
+    title: 'Agile Explorer',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['agile', 'scrum', 'project management'],
+    level: 'beginner',
+    durationHours: 10,
+    weeklyHours: 3,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-figma-uiux',
+    title: 'Figma UI/UX Design Essentials',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Daniel Walter Scott',
+    skills: ['ui/ux design', 'figma', 'product design'],
+    level: 'beginner',
+    durationHours: 12,
+    weeklyHours: 4,
+    pricing: { isFree: false, priceINR: 449, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/figma-ux-ui-design-user-experience-tutorial-course/',
+  },
+
+  // ── Data Analysis / Excel / BI ───────────────────────────────────────────
+  {
+    id: 'crs-google-data-analytics',
+    title: 'Google Data Analytics Professional Certificate',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Google',
+    skills: ['data analysis', 'sql', 'excel', 'tableau', 'data visualization'],
+    level: 'beginner',
+    durationHours: 170,
+    weeklyHours: 10,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/professional-certificates/google-data-analytics',
+  },
+  {
+    id: 'ibm-excel-data-analysis',
+    title: 'Excel Basics for Data Analysis',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['excel', 'data analysis'],
+    level: 'beginner',
+    durationHours: 10,
+    weeklyHours: 3,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'udm-tableau-az',
+    title: 'Tableau 2025 A-Z: Hands-On Tableau Training',
+    platform: PLATFORMS.UDEMY,
+    provider: 'Kirill Eremenko',
+    skills: ['tableau', 'data visualization', 'data analysis'],
+    level: 'beginner',
+    durationHours: 26,
+    weeklyHours: 6,
+    pricing: { isFree: false, priceINR: 549, billing: 'one-time purchase', note: 'Frequently discounted from higher list price' },
+    url: 'https://www.udemy.com/course/tableau10/',
+  },
+
+  // ── Communication / Career readiness (broadly useful, low-priority filler) ─
+  {
+    id: 'ibm-career-readiness',
+    title: 'Career Readiness: Communication Skills',
+    platform: PLATFORMS.IBM_SKILLSBUILD,
+    provider: 'IBM',
+    skills: ['communication', 'career readiness', 'soft skills'],
+    level: 'beginner',
+    durationHours: 8,
+    weeklyHours: 2,
+    pricing: { isFree: true, priceINR: 0, billing: 'free', note: 'Free IBM digital credential' },
+    url: 'https://skillsbuild.org/',
+  },
+  {
+    id: 'crs-git-github',
+    title: 'Version Control with Git',
+    platform: PLATFORMS.COURSERA,
+    provider: 'Atlassian',
+    skills: ['git', 'version control', 'collaboration'],
+    level: 'beginner',
+    durationHours: 12,
+    weeklyHours: 4,
+    pricing: { isFree: false, priceINR: 3900, billing: 'per month (Coursera subscription)', note: 'Free to audit; certificate requires subscription' },
+    url: 'https://www.coursera.org/learn/version-control-with-git',
+  },
+];
+
+module.exports = { COURSE_CATALOG, PLATFORMS };
